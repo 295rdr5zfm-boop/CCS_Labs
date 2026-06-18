@@ -1,0 +1,22 @@
+---
+- name: "任务 B: 个人环境自动化"
+  hosts: servers
+  tasks:
+    - name: "确保 .config 目录存在"
+      file:
+        path: "~/.config"
+        state: directory
+        mode: '0755'
+
+    - name: "同步 .bash_aliases"
+      copy:
+        src: "./my_config/.bash_aliases"
+        dest: "~/.bash_aliases"
+        mode: '0644'
+
+    - name: "配置 .bashrc 自动加载"
+      lineinfile:
+        path: "~/.bashrc"
+        line: "if [ -f ~/.bash_aliases ]; then . ~/.bash_aliases; fi"
+        state: present
+        create: yes
